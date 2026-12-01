@@ -37,6 +37,8 @@ def main():
     if size > MAX_BYTES:
         raise ValueError(f"{src}: {size} bytes exceeds 1 MiB gate")
     shutil.copyfile(src, dst)
+    if os.path.getsize(dst) != size:
+        raise ValueError(f"{dst}: copy incomplete ({os.path.getsize(dst)} != {size})")
     print(f"wrote {dst} ({size} bytes, {width}x{height} PNG)")
 
 
